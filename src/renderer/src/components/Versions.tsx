@@ -5,9 +5,9 @@ function Versions(): React.JSX.Element {
 
   return (
     <ul className="versions">
-      <li className="electron-version">Electron v{versions.electron}</li>
-      <li className="chrome-version">Chromium v{versions.chrome}</li>
-      <li className="node-version">Node v{versions.node}</li>
+      <li className="electron-version">Electron {versions.electron}</li>
+      <li className="chrome-version">Chromium {versions.chrome}</li>
+      <li className="node-version">Node {versions.node}</li>
     </ul>
   )
 }

@@ -1,8 +1,15 @@
-import { contextBridge } from 'electron'
+import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
 
 // Custom APIs for renderer
-const api = {}
+const api = {
+  ollama: {
+    checkInstalled: () => ipcRenderer.invoke('ollama:check-installed'),
+    checkRunning: () => ipcRenderer.invoke('ollama:check-running'),
+    checkStatus: () => ipcRenderer.invoke('ollama:check-status'),
+    openWebsite: () => ipcRenderer.invoke('ollama:open-website')
+  }
+}
 
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise

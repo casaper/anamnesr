@@ -1,5 +1,5 @@
-import Versions from './components/Versions'
 import electronLogo from './assets/electron.svg'
+import OllamaStatus from './components/OllamaStatus'
 
 function App(): React.JSX.Element {
   const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
@@ -27,7 +27,7 @@ function App(): React.JSX.Element {
           </a>
         </div>
       </div>
-      <Versions></Versions>
+      <OllamaStatus />
     </>
   )
 }

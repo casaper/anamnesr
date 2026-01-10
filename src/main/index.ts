@@ -1,6 +1,8 @@
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
+import { checkOllamaInstalled, checkOllamaRunning } from './ollama-checker'
+
 import icon from '../../resources/icon.png?asset'
 
 function createWindow(): void {
@@ -51,6 +53,21 @@ app.whenReady().then(() => {
 
   // IPC test
   ipcMain.on('ping', () => console.log('pong'))
+
+  // Ollama checker IPC handlers
+  ipcMain.handle('ollama:check-installed', (): Promise<boolean> => checkOllamaInstalled())
+
+  ipcMain.handle('ollama:check-running', (): Promise<boolean> => checkOllamaRunning())
+
+  ipcMain.handle('ollama:check-status', async () => {
+    const installed = await checkOllamaInstalled()
+    const running = installed ? await checkOllamaRunning() : false
+    return { installed, running }
+  })
+
+  ipcMain.handle('ollama:open-website', (): Promise<void> => {
+    return shell.openExternal('https://ollama.com/download')
+  })
 
   createWindow()
 
